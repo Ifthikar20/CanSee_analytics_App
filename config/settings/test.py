@@ -1,6 +1,10 @@
 from .base import *  # noqa
 
 DEBUG = False
+# A private key for the suite (core.checks.check_secret_keys refuses the
+# public default whenever DEBUG is off).
+SECRET_KEY = "test-only-secret-key-not-used-anywhere-else-0123456789"
+SIMPLE_JWT = {**SIMPLE_JWT, "SIGNING_KEY": SECRET_KEY}  # noqa: F405
 SECURE_SSL_REDIRECT = False
 
 # The suite asserts the secure posture, so it must not inherit a developer's
@@ -78,6 +82,9 @@ TWILIO_FROM_NUMBER = ""
 # from .env on a developer machine, so without this the scan pipeline tests
 # would make real, billable calls to Claude/GPT/Perplexity.
 BRAND_RESEARCH_ENGINES_ENABLED = False
+# Provider doubles answer without web tools; tests that cover web search
+# enable it explicitly.
+LLM_WEBSEARCH_ENABLED = False
 
 # Business flows are ON for the suite (the org/SSO tests exercise them);
 # individual tests assert the OFF behavior via override_settings.
